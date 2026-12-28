@@ -14,7 +14,7 @@ In order for this to work, you MUST name your hard drive "WHITEOUT" (you can fee
 
 ## Setup
 - Enable Linux Subsystem on Chromebook
-- Place all files
+- Place all files in DOWNLOADS on your Chromebook (the 2 .sh files and the Linux Installer from your license email
 
 ### Part 1 (Preparing the Files)
 ```bash
