@@ -1,4 +1,4 @@
-cat << 'EOF' > ~/solomonlaunch.sh
+cat << 'END_SCRIPT' > ~/solomonlaunch.sh
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -128,6 +128,6 @@ chmod +x "$HOME/.local/share/applications/solomon-digital.desktop"
 update-desktop-database "$HOME/.local/share/applications/" 2>/dev/null || true
 
 echo "Setup complete. Open ChromeOS Launcher > Linux apps > Solomon Digital."
-EOF
+END_SCRIPT
 chmod +x ~/solomonlaunch.sh
 ./solomonlaunch.sh
