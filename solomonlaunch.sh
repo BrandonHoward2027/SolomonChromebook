@@ -1,4 +1,5 @@
-bash -c '
+cat << 'EOF' > ~/solomonlaunch.sh
+#!/usr/bin/env bash
 set -euo pipefail
 
 DRIVE_ROOT="/mnt/chromeos/shared/removable/WHITEOUT"
@@ -24,7 +25,7 @@ if [ ! -d "$SOLOMON_DIR" ]; then
     echo "Select $DRIVE_ROOT when prompted, download the launcher + core files, then re-run this script."
     exit 0
   else
-    echo "ERROR: $SOLOMON_DIR not found and $ARCHIVE_TAR not found in$HOME."
+    echo "ERROR: $SOLOMON_DIR not found and $ARCHIVE_TAR not found in $HOME."
     echo "Share WHITEOUT with Linux in Files, or move Solomon-Digital-Installer-linux-x64.tar.gz into Linux files first."
     exit 1
   fi
@@ -73,4 +74,60 @@ if [ -d "$SOLOMON_DIR/.assets/bin" ]; then
   chmod +x "$HOME/.assets/bin/"* 2>/dev/null || true
 fi
 
-if [ -d "$SOLOMON_
+if [ -d "$SOLOMON_DIR/.assets" ]; then
+  for item in "$SOLOMON_DIR/.assets/"*; do
+    [ -e "$item" ] || continue
+    name="$(basename "$item")"
+    [ "$name" = "bin" ] && continue
+    ln -sfn "$item" "$HOME/.assets/$name"
+  done
+fi
+
+if [ -L "$HOME/EBooks" ]; then
+  rm -f "$HOME/EBooks"
+elif [ -d "$HOME/EBooks" ]; then
+  mv "$HOME/EBooks" "$HOME/EBooks.bak.$(date +%s)"
+fi
+mkdir -p "$HOME/EBooks"
+
+if [ -d "$SOLOMON_DIR/EBooks" ]; then
+  for item in "$SOLOMON_DIR/EBooks/"*; do
+    [ -e "$item" ] || continue
+    ln -sfn "$item" "$HOME/EBooks/$(basename "$item")"
+  done
+fi
+
+mkdir -p "$HOME/.local/share/icons" "$HOME/.local/share/applications"
+rm -rf "$HOME/squashfs-root"
+(
+  cd "$HOME"
+  "$HOME/start.AppImage" --appimage-extract "usr/share/icons/hicolor/512x512/apps/solomon-drive-interface-electron.png" >/dev/null
+)
+ICON_SRC="$HOME/squashfs-root/usr/share/icons/hicolor/512x512/apps/solomon-drive-interface-electron.png"
+ICON_DST="$HOME/.local/share/icons/solomon-digital.png"
+if [ -f "$ICON_SRC" ]; then
+  cp -f "$ICON_SRC" "$ICON_DST"
+else
+  ICON_DST="$SOLOMON_DIR/.assets/icons/solomon-drive-interface-electron.png"
+fi
+rm -rf "$HOME/squashfs-root"
+
+cat <<EOF > "$HOME/.local/share/applications/solomon-digital.desktop"
+[Desktop Entry]
+Type=Application
+Name=Solomon Digital
+Comment=Offline survival library and E-Books
+Exec=$HOME/start.AppImage
+Icon=$ICON_DST
+Path=$HOME
+Terminal=false
+Categories=Utility;Education;
+EOF
+
+chmod +x "$HOME/.local/share/applications/solomon-digital.desktop"
+update-desktop-database "$HOME/.local/share/applications/" 2>/dev/null || true
+
+echo "Setup complete. Open ChromeOS Launcher > Linux apps > Solomon Digital."
+EOF
+chmod +x ~/solomonlaunch.sh
+./solomonlaunch.sh
