@@ -21,7 +21,7 @@ External Drive used: Yotuo Mechanical Hard Drive (White) 500GB 7200 RPM, 8GB Cac
 
 ## Setup
 - Enable Linux Subsystem on Chromebook
-- Place all files in DOWNLOADS on your Chromebook (the 2 .sh files and the Linux Installer from your license email
+- Place all files in LINUX FILES on your Chromebook (the 2 .sh files and the Linux Installer from your license email
 
 ### Part 1 (Preparing the Files)
 ```bash
