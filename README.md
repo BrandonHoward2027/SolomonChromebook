@@ -1,7 +1,7 @@
 # SolomonChromebook
 
 # A FIX IS CURRENTLY BEING IMPLEMENTED AND TESTED BY SOLOMON SURVIVAL THAT MAKES THIS OBSOLETE. PLEASE WAIT TO DOWNLOAD IF YOU CAN 
-## Always use official content
+## Always use official content when available! Thank you for this opportunity to help.
 
 Solomon Digital for Chromebook simplified.
 
