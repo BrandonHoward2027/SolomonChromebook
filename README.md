@@ -10,7 +10,7 @@ Thank you Solomon Digital for your dedicated hard work to the community and keep
 This method REQUIRES that of the Linux installer from the License email, as well as a license code of Solomon Digital to begin with, within 14 days of purchase or this method WILL NOT WORK. Please compile while your license is still valid. Thank you!
 
 # NOTICE
-In order for this to work, you MUST name your hard drive "WHITEOUT" (you can feel free to change this at first; this is just to make it easier for me when I was scripting and setting up). Tested with the following:
+In order for this to work, you MUST name your hard drive "WHITEOUT" (you can feel free to change this after; this is just to make it easier for me when I was scripting and setting up). Tested with the following:
 
 Version 161.0.8219.10 (Official Build) dev (64-bit) Latest DEV channel at time of writing
 11th Gen Intel(R) Core ™ i3-1115G4 @ 3.00gHZ (4 threads, 4.100GHz)
