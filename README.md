@@ -52,6 +52,10 @@ sudo chmod +x solomonlaunch.sh
 
 Whenever you want to start the service again, simply click your launcher, and jump back in! I hope this can help you. God bless you all!
 
+<img width="1882" height="1079" alt="image" src="https://github.com/user-attachments/assets/1d533bf4-b21f-4ba0-93d3-8be45f1c8d4a" />
+
+
+
 ```text
        /\___/\     Hey look a mouse!
       (  o v o  )
