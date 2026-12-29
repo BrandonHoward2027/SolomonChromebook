@@ -41,6 +41,7 @@ sudo chmod +x InstallSolomon.sh
 (BE SURE TO SELECT YOUR DRIVE UNDER `/mnt/chromeos/shared/removable/WHITEOUT/`)
 
 ### Part 3 (Making the Launcher)
+Rename the Linux launcher "start.AppImage" from the download and put it with the other files in Linux Files. (CRITICAL)
 ```bash
 sudo chmod +x solomonlaunch.sh
 ```
